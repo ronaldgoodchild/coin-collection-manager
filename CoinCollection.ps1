@@ -110,6 +110,8 @@ public class ImagePathConverter : IValueConverter
 '@ -ReferencedAssemblies $_presCore, $_winBase, $_presFwk, $_sysXaml
     }
     $provider.Dispose()
+    # Compiling to a file does not load it into this session, so load it now.
+    if (-not $result.Errors.HasErrors) { Add-Type -Path $_converterDll }
 }
 
 # ---------------------------------------------------------------------------
